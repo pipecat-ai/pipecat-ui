@@ -54,14 +54,14 @@ importers:
         specifier: ^1.8.0
         version: 1.8.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@pipecat-ai/client-js':
-        specifier: ^1.14.0
-        version: 1.14.0
+        specifier: ^1.18.0
+        version: 1.18.0
       '@pipecat-ai/client-react':
-        specifier: ^1.9.0
-        version: 1.9.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.14.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^1.12.0
+        version: 1.12.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.18.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@pipecat-ai/small-webrtc-transport':
-        specifier: ^1.11.0
-        version: 1.11.0(@pipecat-ai/client-js@1.14.0)
+        specifier: ^1.11.4
+        version: 1.11.4(@pipecat-ai/client-js@1.18.0)
       '@xyflow/react':
         specifier: ^12.12.1
         version: 12.12.1(@types/react-dom@19.2.7(@types/react@19.2.18))(@types/react@19.2.18)(immer@11.1.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -154,14 +154,14 @@ importers:
         specifier: ^1.8.0
         version: 1.8.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@pipecat-ai/client-js':
-        specifier: ^1.14.0
-        version: 1.14.0
+        specifier: ^1.18.0
+        version: 1.18.0
       '@pipecat-ai/client-react':
-        specifier: ^1.9.0
-        version: 1.9.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.14.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^1.12.0
+        version: 1.12.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.18.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@pipecat-ai/small-webrtc-transport':
-        specifier: ^1.11.0
-        version: 1.11.0(@pipecat-ai/client-js@1.14.0)
+        specifier: ^1.11.4
+        version: 1.11.4(@pipecat-ai/client-js@1.18.0)
       '@shadcn/react':
         specifier: ^0.3.1
         version: 0.3.1(@types/react@19.2.18)(react@19.2.8)
@@ -333,11 +333,11 @@ importers:
         specifier: ^1.8.0
         version: 1.8.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@pipecat-ai/client-js':
-        specifier: ^1.14.0
-        version: 1.14.0
+        specifier: ^1.18.0
+        version: 1.18.0
       '@pipecat-ai/client-react':
-        specifier: ^1.9.0
-        version: 1.9.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.14.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: ^1.12.0
+        version: 1.12.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.18.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@xyflow/react':
         specifier: ^12.12.1
         version: 12.12.1(@types/react-dom@19.2.7(@types/react@19.2.18))(@types/react@19.2.18)(immer@11.1.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -367,17 +367,17 @@ importers:
         version: 5.0.15(@types/react@19.2.18)(immer@11.1.18)(react@19.2.8)(use-sync-external-store@1.7.0(react@19.2.8))
     devDependencies:
       '@pipecat-ai/daily-transport':
-        specifier: ^1.7.0
-        version: 1.7.0(@pipecat-ai/client-js@1.14.0)
+        specifier: ^1.7.4
+        version: 1.7.4(@pipecat-ai/client-js@1.18.0)
       '@pipecat-ai/moq-transport':
-        specifier: ^0.3.0
-        version: 0.3.0(@pipecat-ai/client-js@1.14.0)(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+        specifier: ^0.3.6
+        version: 0.3.6(@pipecat-ai/client-js@1.18.0)(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
       '@pipecat-ai/small-webrtc-transport':
-        specifier: ^1.11.0
-        version: 1.11.0(@pipecat-ai/client-js@1.14.0)
+        specifier: ^1.11.4
+        version: 1.11.4(@pipecat-ai/client-js@1.18.0)
       '@pipecat-ai/websocket-transport':
-        specifier: ^1.8.0
-        version: 1.8.0(@pipecat-ai/client-js@1.14.0)
+        specifier: ^1.8.4
+        version: 1.8.4(@pipecat-ai/client-js@1.18.0)
       '@storybook/react-vite':
         specifier: ^10.6.0
         version: 10.6.0(@types/react-dom@19.2.7(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(storybook@10.6.0(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8))(typescript@6.0.3)(vite@8.2.2(@types/node@26.4.1)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.0))
@@ -398,7 +398,7 @@ importers:
         version: 19.2.7(@types/react@19.2.18)
       shadcn:
         specifier: ^4.21.0
-        version: 4.21.0(typescript@6.0.3)
+        version: 4.21.0(typescript@5.4.5)
       storybook:
         specifier: ^10.6.0
         version: 10.6.0(@types/react@19.2.18)(prettier@3.9.6)(react@19.2.8)
@@ -1421,11 +1421,17 @@ packages:
   '@moq/flate@0.1.3':
     resolution: {integrity: sha512-7vXSIozvt6hSYCYWRFoReYl8p+fqpSdCsO5imxjqslhpc/zl071aS732Jt/tJ441iqAQBS86FZQuP+xGb0j4Vw==}
 
-  '@moq/hang@0.5.2':
-    resolution: {integrity: sha512-GnzvG5QCsPM03KGmDyxQ5OqLcyZUG4qbyS149DeG26FpohoqBoKez7AzTN9pO2/l9H5Y6F+QcHHFEeklgBPlhw==}
+  '@moq/hang@0.5.4':
+    resolution: {integrity: sha512-oHRqFBF1P5O1TVpFmxqWRM6Nkltnu8jzvybk/nIBSyMbUYeFWbbiWaWNDxXu3jeXX7ohm01oh5kkrwT/+bQ1uw==}
 
   '@moq/json@0.4.2':
     resolution: {integrity: sha512-8Yib6A+nPqyHTdTqctp+IkkZZY0/E5CmuUQBTQxVPhRyTP2Hh9D9LZdunYncQGZOnolJGdwP98ZWYOqL66xcoA==}
+    peerDependencies:
+      '@zod/mini': ^4.5.0
+      zod: ^4.5.0
+
+  '@moq/json@0.4.3':
+    resolution: {integrity: sha512-HTfLRnuvA5sWvLzXjsfAfrdAUJiLG8FyiWUGmWR598kPq+S2SNJ3gK1uoUWeb/+z/fgEY/kdrg1BHv+TmAz/3g==}
     peerDependencies:
       '@zod/mini': ^4.5.0
       zod: ^4.5.0
@@ -1442,14 +1448,23 @@ packages:
       '@zod/mini': ^4.5.0
       zod: ^4.5.0
 
+  '@moq/net@0.4.8':
+    resolution: {integrity: sha512-GkqOsEjwds0HoroxMXuyldgCWm1GzetNNNYzpkmkIqllzWSO+XXAPz6L8gJWcS+ee54IVrVIr+e4KAdHvGwPIQ==}
+    peerDependencies:
+      '@zod/mini': ^4.5.0
+      zod: ^4.5.0
+
   '@moq/pattern@0.2.1':
     resolution: {integrity: sha512-NXlegs0abkYoIUkcxyJjnUHC1CGw8VkooAbuNKLK5AF0hCAyUWw1QNliHaLBty4K76qfrrvJK6cf7j31Z0KF0A==}
 
-  '@moq/publish@0.5.2':
-    resolution: {integrity: sha512-e7mtxtMn4bRTeHAcyb2jE++VBepA+t3BCrQrqQUmOoDCfhI/QK/p6/P6LP9W0ulQTTTwy2SgMII3QkLOizIudg==}
+  '@moq/publish@0.5.6':
+    resolution: {integrity: sha512-tTSfQcpfw6vUYYaUK7jWsQ/qHGv4p/PlYyyTRHYvlCeHhfeE3t5JwfrtcWtIAj+Qc7hcxXQSg8Oy1PPKDybvjw==}
 
   '@moq/qmux@0.3.3':
     resolution: {integrity: sha512-Ez1GCVwpyNGB0eWvhKIXOjXrfRlMdmO0lpJ7gqInZFzsOsYTyML0WRgh24Itczp9Kev0CXsUA/K+XrGs1dRKUA==}
+
+  '@moq/qmux@0.3.6':
+    resolution: {integrity: sha512-Oy96M2RHN8F513YCOSkSU2K5DxgtAK++NQ48DzmMwXn7CpbEiznCQCfq7pqlRjHh3o5TsRd8WyaIYZlQcxFTZg==}
 
   '@moq/signals@0.2.5':
     resolution: {integrity: sha512-xjwLI2ZR771WdOKlSJHx07VLkkWlZCf0oGUG1Us7DbrwCf0AVSGmSoCg34Y7fE+os3whJWXAMjLa9bMobrQPIg==}
@@ -1465,8 +1480,22 @@ packages:
       solid-js:
         optional: true
 
-  '@moq/watch@0.6.2':
-    resolution: {integrity: sha512-s+sAqobks5gKMLII03MeknLGxFmJHX8+++GxLEtAOgGcUAgPWUttrcmvxHdDL5v6noEIRqHtEzfizZJ70l0D3w==}
+  '@moq/signals@0.2.6':
+    resolution: {integrity: sha512-8L5y9cJSOVYGrHCZ20kcZsrmoxVXzl2dBQhsRj8H4zbbul70SmZcdeLG+O3JBP5W3tjo8EmLR+DOmh1/p7QQYw==}
+    peerDependencies:
+      '@types/react': ^19.2.17
+      react: ^19.3.0
+      solid-js: ^1.9.15
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      react:
+        optional: true
+      solid-js:
+        optional: true
+
+  '@moq/watch@0.6.6':
+    resolution: {integrity: sha512-wtUoblpIS/UTgrW/IeQ6dlsZJDVo5nAbzU8oJWDU4K6JSiKyD1b08p19LPloeRJ/UPpA17r1PM4l35IOuoMXdg==}
 
   '@moq/web-socket-stream@0.1.1':
     resolution: {integrity: sha512-VKi/GE/CLqmbEZlgNbBLbAFk2pQTxT+KUD2DjCSoxqZxbS3KBe5BBZ0m3fila4fEGyll2JT5MmgEyVr4zkZEVA==}
@@ -1781,35 +1810,35 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@pipecat-ai/client-js@1.14.0':
-    resolution: {integrity: sha512-5v7OvTOewzoNiu06ne9HHr7kD3oSJoGh5RMtvKCnYCd4JB6AcH8w0z7PDrhHR3rjNMrnA+kQQ6bs7b7E7VP21g==}
+  '@pipecat-ai/client-js@1.18.0':
+    resolution: {integrity: sha512-B5W/TOGA50gIPLvOifc7OrtWGjM58aYvzfYiXBSpx4cSI5CQYgD7jDZZ3j5Z1f2Zvn3QtWtLGWu8MV8kKDpVPQ==}
 
-  '@pipecat-ai/client-react@1.9.0':
-    resolution: {integrity: sha512-0ghsMMjh083V8yreYQtAb+hqXe9pYin4LKOy21uqyfVRUiu0C8dz6nO6cIEC/TPpm03CyKe2iZodXwWmLkWOYg==}
+  '@pipecat-ai/client-react@1.12.0':
+    resolution: {integrity: sha512-J349lJOFGsku8ee73EzNVXSQudmaEUSI7tapZAqNZR6qMoWqLdSHNW4i1y9q/ZRH0TJXiiow4uV1xJYgQ4F5Ig==}
     peerDependencies:
       '@pipecat-ai/client-js': '>=1.14.0'
       react: '>=18'
       react-dom: '>=18'
 
-  '@pipecat-ai/daily-transport@1.7.0':
-    resolution: {integrity: sha512-5/HjFEmlEjgORe5FoJC9cKLq0aYEWn5GtVsXWWG83NxVAlTpZvQh1x6QbtTdmEolg1C9li/fVRwkmBqKjI+fnA==}
+  '@pipecat-ai/daily-transport@1.7.4':
+    resolution: {integrity: sha512-GKcL3fb/3Y3eEaRTIRatgZ73HTcyyHqqR+hnEGJOQZTMGL6iuSVSvi11L8/CPsnRxqeBLj9hT54rlIUc9WjrBw==}
     peerDependencies:
-      '@pipecat-ai/client-js': ~1.14.0
+      '@pipecat-ai/client-js': ~1.18.0
 
-  '@pipecat-ai/moq-transport@0.3.0':
-    resolution: {integrity: sha512-GyBGacRv3d2zGeY/jalPeHvDy2tnKEq+yF93zMQan6tLto9EGJ0N0f91RG4+T3H0Lx4Hu8CujAO6gJn3jvNKFg==}
+  '@pipecat-ai/moq-transport@0.3.6':
+    resolution: {integrity: sha512-IqFImFXNAByh3jQbBXPQK65VI/QfTjiJ9ezSIWJzLtzV0Ii9rnINPzQ82lhgERDTVNlqUQVShtjjSNjjwkvcrw==}
     peerDependencies:
-      '@pipecat-ai/client-js': ~1.14.0
+      '@pipecat-ai/client-js': ~1.18.0
 
-  '@pipecat-ai/small-webrtc-transport@1.11.0':
-    resolution: {integrity: sha512-HY37HpKQ3Rye97DWqosRN6+SArvp4DMQcQYT+N5RR5sQuWBEYq3sWKo8jXnkm20YQBndqZxy2tVhnNx1JjHI/g==}
+  '@pipecat-ai/small-webrtc-transport@1.11.4':
+    resolution: {integrity: sha512-07PIyGueHBCBBKuD/raNO+HGGCYKx2K+iAVflga4UF6VaBa85+Py9a1HR0PDlLwNF4yxM4BDp/NZuRoKKqfdfw==}
     peerDependencies:
-      '@pipecat-ai/client-js': ~1.14.0
+      '@pipecat-ai/client-js': ~1.18.0
 
-  '@pipecat-ai/websocket-transport@1.8.0':
-    resolution: {integrity: sha512-VmtqJvxPefP69erEDB246+fiel4uvzjZ9CcHSkYGe585lTl1egkm+f++xwB7k/QWZSjrbl9SOrOy6vYsnplWtA==}
+  '@pipecat-ai/websocket-transport@1.8.4':
+    resolution: {integrity: sha512-9OZLqS1rBWsDwbJIGAYeTTAyoeG8jzJa2IDI0OkDWu8zZyXt1Dqk48kvXZW7holurSBu4dcEgcI/yRnthr+IxA==}
     peerDependencies:
-      '@pipecat-ai/client-js': ~1.14.0
+      '@pipecat-ai/client-js': ~1.18.0
 
   '@protobuf-ts/plugin@2.11.1':
     resolution: {integrity: sha512-HyuprDcw0bEEJqkOWe1rnXUP0gwYLij8YhPuZyZk6cJbIgc/Q0IFgoHQxOXNIXAcXM4Sbehh6kjVnCzasElw1A==}
@@ -2088,14 +2117,14 @@ packages:
       typescript:
         optional: true
 
-  '@svta/cml-iso-bmff@1.0.6':
-    resolution: {integrity: sha512-R5QvYqaQzmEexWRqN5bPXmPSwIADKg9VDFTK1cgFg946rAoFuTu7+0g3pCg1ietQvoCFqNHA5fIoCVh6daddgg==}
+  '@svta/cml-iso-bmff@1.0.7':
+    resolution: {integrity: sha512-pYM60+pcGd8G8USeVKOe4X25FdmKd4ihTLQWRszxSE/E0I/SFugqeexdlXyBiJbOhkzc8PFceIWv+RvrB9+NDw==}
     engines: {node: '>=20'}
     peerDependencies:
-      '@svta/cml-utils': 1.6.1
+      '@svta/cml-utils': ^1.6.2
 
-  '@svta/cml-utils@1.6.1':
-    resolution: {integrity: sha512-jPKb+it53Pi8rbO8fNX8qpbdE+JfDAeOXF7lcG+uVU5BCcR0wbMTT2VtFdMeVsUN57TFPAurRavE3aEUSzC+zw==}
+  '@svta/cml-utils@1.8.0':
+    resolution: {integrity: sha512-BCY/hP8oGrMB5nCDVGA0Pzs5Dek2uwEdhW+9YW8F1YWvIEg1B8xstAMhd64R+BEW71yD81mImF5DA1NcleClJA==}
     engines: {node: '>=20'}
 
   '@swc/helpers@0.5.23':
@@ -5600,9 +5629,11 @@ packages:
 
   yuku-analyzer@0.9.3:
     resolution: {integrity: sha512-2xSREErroEF8boH7XyKfVO5hbjP6PCIYYnLR2Abg6PGJaFVbETLucmbzIebBOHeyY4GO6VXzloTuhUldR/zyew==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-ast@0.9.3:
     resolution: {integrity: sha512-Kt0PXlPCXdKF1fWFTl7N3DaxsVk6DHF8VAXHJMkwPtJnWYgbx20pYgGSweuC/86mIM7k1NUITQ4JffgOLUWTCw==}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   zbsearch@4.0.0:
     resolution: {integrity: sha512-gm4zfO31n2ZdruTTRQoWVWO4Q2+zrDt2GlrvIc+5JulRQNAm4IanCxER82vQ7Ug96FYkGqWUJBXFe1kGAcDWaQ==}
@@ -6612,16 +6643,16 @@ snapshots:
     dependencies:
       pako: 3.0.1
 
-  '@moq/hang@0.5.2(@types/react@19.2.18)(react@19.2.8)':
+  '@moq/hang@0.5.4(@types/react@19.2.18)(react@19.2.8)':
     dependencies:
       '@kixelated/libavjs-webcodecs-polyfill': 0.5.5
       '@libav.js/variant-opus-af': 6.10.9
-      '@moq/json': 0.4.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/json': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
       '@moq/loc': 0.2.4(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@moq/net': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@moq/signals': 0.2.5(@types/react@19.2.18)(react@19.2.8)
-      '@svta/cml-iso-bmff': 1.0.6(@svta/cml-utils@1.6.1)
-      '@svta/cml-utils': 1.6.1
+      '@moq/net': 0.4.8(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/signals': 0.2.6(@types/react@19.2.18)(react@19.2.8)
+      '@svta/cml-iso-bmff': 1.0.7(@svta/cml-utils@1.8.0)
+      '@svta/cml-utils': 1.8.0
       '@zod/mini': 4.6.7(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6634,6 +6665,18 @@ snapshots:
       '@moq/flate': 0.1.3
       '@moq/net': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
       '@moq/signals': 0.2.5(@types/react@19.2.18)(react@19.2.8)
+      '@zod/mini': 4.6.7(zod@4.6.7)
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - solid-js
+
+  '@moq/json@0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
+    dependencies:
+      '@moq/flate': 0.1.3
+      '@moq/net': 0.4.8(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/signals': 0.2.6(@types/react@19.2.18)(react@19.2.8)
       '@zod/mini': 4.6.7(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
@@ -6675,14 +6718,28 @@ snapshots:
       - react
       - solid-js
 
+  '@moq/net@0.4.8(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
+    dependencies:
+      '@moq/pattern': 0.2.1
+      '@moq/qmux': 0.3.6
+      '@moq/signals': 0.2.6(@types/react@19.2.18)(react@19.2.8)
+      '@zod/mini': 4.6.7(zod@4.6.7)
+      async-mutex: 0.5.0
+      bowser: 2.14.1
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@types/react'
+      - react
+      - solid-js
+
   '@moq/pattern@0.2.1': {}
 
-  '@moq/publish@0.5.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
+  '@moq/publish@0.5.6(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
     dependencies:
-      '@moq/hang': 0.5.2(@types/react@19.2.18)(react@19.2.8)
-      '@moq/json': 0.4.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@moq/net': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@moq/signals': 0.2.5(@types/react@19.2.18)(react@19.2.8)
+      '@moq/hang': 0.5.4(@types/react@19.2.18)(react@19.2.8)
+      '@moq/json': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/net': 0.4.8(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/signals': 0.2.6(@types/react@19.2.18)(react@19.2.8)
       mediabunny: 1.61.5
     transitivePeerDependencies:
       - '@types/react'
@@ -6695,18 +6752,27 @@ snapshots:
     dependencies:
       '@moq/web-socket-stream': 0.1.1
 
+  '@moq/qmux@0.3.6':
+    dependencies:
+      '@moq/web-socket-stream': 0.1.1
+
   '@moq/signals@0.2.5(@types/react@19.2.18)(react@19.2.8)':
     optionalDependencies:
       '@types/react': 19.2.18
       react: 19.2.8
 
-  '@moq/watch@0.6.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
+  '@moq/signals@0.2.6(@types/react@19.2.18)(react@19.2.8)':
+    optionalDependencies:
+      '@types/react': 19.2.18
+      react: 19.2.8
+
+  '@moq/watch@0.6.6(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
     dependencies:
-      '@moq/hang': 0.5.2(@types/react@19.2.18)(react@19.2.8)
-      '@moq/json': 0.4.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/hang': 0.5.4(@types/react@19.2.18)(react@19.2.8)
+      '@moq/json': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
       '@moq/msf': 0.3.1(@types/react@19.2.18)(react@19.2.8)
-      '@moq/net': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@moq/signals': 0.2.5(@types/react@19.2.18)(react@19.2.8)
+      '@moq/net': 0.4.8(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/signals': 0.2.6(@types/react@19.2.18)(react@19.2.8)
       media-captions: 0.0.18
     transitivePeerDependencies:
       - '@types/react'
@@ -6898,7 +6964,7 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.21.2':
     optional: true
 
-  '@pipecat-ai/client-js@1.14.0':
+  '@pipecat-ai/client-js@1.18.0':
     dependencies:
       '@types/events': 3.0.3
       bowser: 2.14.1
@@ -6907,9 +6973,9 @@ snapshots:
       typed-emitter: 2.1.0
       uuid: 11.1.1
 
-  '@pipecat-ai/client-react@1.9.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.14.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@pipecat-ai/client-react@1.12.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@pipecat-ai/client-js@1.18.0)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
-      '@pipecat-ai/client-js': 1.14.0
+      '@pipecat-ai/client-js': 1.18.0
       jotai: 2.20.2(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@19.2.18)(react@19.2.8)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
@@ -6918,20 +6984,20 @@ snapshots:
       - '@babel/template'
       - '@types/react'
 
-  '@pipecat-ai/daily-transport@1.7.0(@pipecat-ai/client-js@1.14.0)':
+  '@pipecat-ai/daily-transport@1.7.4(@pipecat-ai/client-js@1.18.0)':
     dependencies:
       '@daily-co/daily-js': 0.94.0
-      '@pipecat-ai/client-js': 1.14.0
+      '@pipecat-ai/client-js': 1.18.0
 
-  '@pipecat-ai/moq-transport@0.3.0(@pipecat-ai/client-js@1.14.0)(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
+  '@pipecat-ai/moq-transport@0.3.6(@pipecat-ai/client-js@1.18.0)(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)':
     dependencies:
-      '@moq/hang': 0.5.2(@types/react@19.2.18)(react@19.2.8)
+      '@moq/hang': 0.5.4(@types/react@19.2.18)(react@19.2.8)
       '@moq/json': 0.4.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@moq/net': 0.4.3(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@moq/publish': 0.5.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/net': 0.4.8(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@moq/publish': 0.5.6(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
       '@moq/signals': 0.2.5(@types/react@19.2.18)(react@19.2.8)
-      '@moq/watch': 0.6.2(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
-      '@pipecat-ai/client-js': 1.14.0
+      '@moq/watch': 0.6.6(@types/react@19.2.18)(@zod/mini@4.6.7(zod@4.6.7))(react@19.2.8)(zod@4.6.7)
+      '@pipecat-ai/client-js': 1.18.0
     transitivePeerDependencies:
       - '@types/react'
       - '@zod/mini'
@@ -6939,17 +7005,17 @@ snapshots:
       - solid-js
       - zod
 
-  '@pipecat-ai/small-webrtc-transport@1.11.0(@pipecat-ai/client-js@1.14.0)':
+  '@pipecat-ai/small-webrtc-transport@1.11.4(@pipecat-ai/client-js@1.18.0)':
     dependencies:
       '@daily-co/daily-js': 0.94.0
-      '@pipecat-ai/client-js': 1.14.0
+      '@pipecat-ai/client-js': 1.18.0
       dequal: 2.0.3
       lodash: 4.18.1
 
-  '@pipecat-ai/websocket-transport@1.8.0(@pipecat-ai/client-js@1.14.0)':
+  '@pipecat-ai/websocket-transport@1.8.4(@pipecat-ai/client-js@1.18.0)':
     dependencies:
       '@daily-co/daily-js': 0.94.0
-      '@pipecat-ai/client-js': 1.14.0
+      '@pipecat-ai/client-js': 1.18.0
       '@protobuf-ts/plugin': 2.11.1
       '@protobuf-ts/runtime': 2.11.1
       x-law: 0.3.1
@@ -7187,11 +7253,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@svta/cml-iso-bmff@1.0.6(@svta/cml-utils@1.6.1)':
+  '@svta/cml-iso-bmff@1.0.7(@svta/cml-utils@1.8.0)':
     dependencies:
-      '@svta/cml-utils': 1.6.1
+      '@svta/cml-utils': 1.8.0
 
-  '@svta/cml-utils@1.6.1': {}
+  '@svta/cml-utils@1.8.0': {}
 
   '@swc/helpers@0.5.23':
     dependencies:
@@ -7942,6 +8008,15 @@ snapshots:
       cosmiconfig: 9.0.2(typescript@6.0.3)
       jiti: 2.6.1
       typescript: 6.0.3
+
+  cosmiconfig@9.0.2(typescript@5.4.5):
+    dependencies:
+      env-paths: 2.2.1
+      import-fresh: 3.3.1
+      js-yaml: 4.3.2
+      parse-json: 5.2.0
+    optionalDependencies:
+      typescript: 5.4.5
 
   cosmiconfig@9.0.2(typescript@6.0.3):
     dependencies:
@@ -10315,6 +10390,47 @@ snapshots:
       - supports-color
 
   setprototypeof@1.2.0: {}
+
+  shadcn@4.21.0(typescript@5.4.5):
+    dependencies:
+      '@babel/core': 7.29.7
+      '@babel/parser': 7.29.7
+      '@babel/plugin-transform-typescript': 7.29.7(@babel/core@7.29.7)
+      '@babel/preset-typescript': 7.29.7(@babel/core@7.29.7)
+      '@dotenvx/dotenvx': 1.75.1
+      '@modelcontextprotocol/sdk': 1.29.0(zod@3.25.76)
+      '@types/validate-npm-package-name': 4.0.2
+      browserslist: 4.28.7
+      cn: 0.2.5
+      commander: 14.0.3
+      cosmiconfig: 9.0.2(typescript@5.4.5)
+      dedent: 1.7.2
+      deepmerge: 4.3.1
+      diff: 8.0.4
+      execa: 9.6.1
+      fast-glob: 3.3.3
+      fs-extra: 11.4.0
+      fuzzysort: 3.1.0
+      kleur: 4.1.5
+      open: 11.0.0
+      ora: 8.2.0
+      postcss: 8.5.23
+      postcss-selector-parser: 7.1.4
+      prompts: 2.4.2
+      recast: 0.23.12
+      socks: 2.8.10
+      stringify-object: 5.0.0
+      ts-morph: 26.0.0
+      tsconfig-paths: 4.2.0
+      undici: 7.29.0
+      validate-npm-package-name: 7.0.2
+      zod: 3.25.76
+      zod-to-json-schema: 3.25.2(zod@3.25.76)
+    transitivePeerDependencies:
+      - '@cfworker/json-schema'
+      - babel-plugin-macros
+      - supports-color
+      - typescript
 
   shadcn@4.21.0(typescript@6.0.3):
     dependencies:

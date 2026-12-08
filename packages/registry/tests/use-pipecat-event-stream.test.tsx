@@ -85,10 +85,18 @@ describe("usePipecatEventStream", () => {
     expect(
       fakeClient.on.mock.calls.some(
         ([event]) =>
+          event === RTVIEvent.ClientUserAudioLevel ||
+          event === RTVIEvent.ClientBotAudioLevel ||
+          event === RTVIEvent.ServerUserAudioLevel ||
+          event === RTVIEvent.ServerBotAudioLevel ||
           event === RTVIEvent.LocalAudioLevel ||
           event === RTVIEvent.RemoteAudioLevel,
       ),
     ).toBe(false);
+    emit(RTVIEvent.ClientUserAudioLevel, 0.2);
+    emit(RTVIEvent.ClientBotAudioLevel, 0.3);
+    emit(RTVIEvent.ServerUserAudioLevel, { value: 0.2 });
+    emit(RTVIEvent.ServerBotAudioLevel, { value: 0.3 });
     emit(RTVIEvent.RemoteAudioLevel, 0.4, {
       id: "bot",
       name: "bot",
