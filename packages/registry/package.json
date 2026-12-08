@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
-    "@pipecat-ai/client-js": "^1.14.0",
-    "@pipecat-ai/client-react": "^1.9.0",
+    "@pipecat-ai/client-js": "^1.18.0",
+    "@pipecat-ai/client-react": "^1.12.0",
     "@xyflow/react": "^12.12.1",
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.41.0",
@@ -23,10 +23,10 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
-    "@pipecat-ai/daily-transport": "^1.7.0",
-    "@pipecat-ai/moq-transport": "^0.3.0",
-    "@pipecat-ai/small-webrtc-transport": "^1.11.0",
-    "@pipecat-ai/websocket-transport": "^1.8.0",
+    "@pipecat-ai/daily-transport": "^1.7.4",
+    "@pipecat-ai/moq-transport": "^0.3.6",
+    "@pipecat-ai/small-webrtc-transport": "^1.11.4",
+    "@pipecat-ai/websocket-transport": "^1.8.4",
     "@storybook/react-vite": "^10.6.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/react": "^16.3.3",
