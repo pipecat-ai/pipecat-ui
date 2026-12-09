@@ -1,4 +1,4 @@
-import { PipecatClient } from "@pipecat-ai/client-js";
+import { PipecatClient, RTVIEvent } from "@pipecat-ai/client-js";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -26,7 +26,6 @@ let connectSpy: ReturnType<typeof vi.spyOn>;
 let startBotSpy: ReturnType<typeof vi.spyOn>;
 let startBotAndConnectSpy: ReturnType<typeof vi.spyOn>;
 let initDevicesSpy: ReturnType<typeof vi.spyOn>;
-let needsInitSpy: ReturnType<typeof vi.spyOn>;
 let disconnectSpy: ReturnType<typeof vi.spyOn>;
 
 let lastTransport: StubTransport | null = null;
@@ -50,9 +49,6 @@ beforeEach(() => {
   initDevicesSpy = vi
     .spyOn(PipecatClient.prototype, "initDevices")
     .mockResolvedValue(undefined);
-  needsInitSpy = vi
-    .spyOn(PipecatClient.prototype, "needsInit")
-    .mockReturnValue(false);
   disconnectSpy = vi
     .spyOn(PipecatClient.prototype, "disconnect")
     .mockResolvedValue(undefined as never);
@@ -132,7 +128,6 @@ describe("usePipecatApp", () => {
 
   it("catches device failures before the real SDK connect can leave them pending", async () => {
     connectSpy.mockRestore();
-    needsInitSpy.mockRestore();
     initDevicesSpy.mockRejectedValueOnce(new Error("microphone access denied"));
     const { result } = await renderApp({
       connectParams: { webrtcRequestParams: { endpoint: "/offer" } },
@@ -145,7 +140,6 @@ describe("usePipecatApp", () => {
   });
 
   it("catches device failures before starting a bot", async () => {
-    needsInitSpy.mockReturnValue(true);
     initDevicesSpy.mockRejectedValueOnce(new Error("microphone access denied"));
     const { result } = await renderApp({
       startBotParams: { endpoint: "/start" },
@@ -162,7 +156,6 @@ describe("usePipecatApp", () => {
     "cancels work after a late device permission grant (endpoint: %s)",
     async (endpoint) => {
       let finishInit!: () => void;
-      needsInitSpy.mockReturnValue(true);
       initDevicesSpy.mockImplementation(
         () =>
           new Promise<void>((resolve) => {
@@ -415,7 +408,89 @@ describe("usePipecatApp", () => {
       order.push("connect");
     }) as never);
     await renderApp({ initDevicesOnMount: true, connectOnMount: true });
-    await waitFor(() => expect(order).toEqual(["initDevices", "connect"]));
+    // The SDK makes the second initDevices() a no-op.
+    await waitFor(() =>
+      expect(order).toEqual(["initDevices", "initDevices", "connect"]),
+    );
+  });
+
+  it("initializes devices before every connect so a reconnect turns them back on", async () => {
+    const order: string[] = [];
+    initDevicesSpy.mockImplementation(async () => {
+      order.push("initDevices");
+    });
+    connectSpy.mockImplementation((async () => {
+      order.push("connect");
+    }) as never);
+    const { result } = await renderApp();
+    await act(() => result.current.connect());
+    await act(() => result.current.disconnect());
+    await act(() => result.current.connect());
+    expect(order).toEqual(["initDevices", "connect", "initDevices", "connect"]);
+  });
+
+  it("re-initializes devices after a disconnect when initDevicesOnMount is set", async () => {
+    const { result } = await renderApp({ initDevicesOnMount: true });
+    await waitFor(() => expect(initDevicesSpy).toHaveBeenCalledTimes(1));
+    act(() => {
+      result.current.client!.emit(RTVIEvent.Disconnected);
+    });
+    expect(initDevicesSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("leaves devices alone after a disconnect without initDevicesOnMount", async () => {
+    const { result } = await renderApp();
+    act(() => {
+      result.current.client!.emit(RTVIEvent.Disconnected);
+    });
+    expect(initDevicesSpy).not.toHaveBeenCalled();
+  });
+
+  it("does not re-initialize devices for an unmounted client", async () => {
+    const { result, unmount } = await renderApp({ initDevicesOnMount: true });
+    await waitFor(() => expect(initDevicesSpy).toHaveBeenCalledTimes(1));
+    const client = result.current.client!;
+    unmount();
+    client.emit(RTVIEvent.Disconnected);
+    expect(initDevicesSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("releases devices re-initialized after an unmount", async () => {
+    const { result, unmount } = await renderApp({ initDevicesOnMount: true });
+    await waitFor(() => expect(initDevicesSpy).toHaveBeenCalledTimes(1));
+    let finishInit!: () => void;
+    initDevicesSpy.mockImplementationOnce(
+      () =>
+        new Promise<void>((resolve) => {
+          finishInit = resolve;
+        }),
+    );
+    act(() => {
+      result.current.client!.emit(RTVIEvent.Disconnected);
+    });
+    expect(initDevicesSpy).toHaveBeenCalledTimes(2);
+    unmount();
+    const disconnectsAtUnmount = disconnectSpy.mock.calls.length;
+    await act(async () => {
+      finishInit();
+    });
+    expect(disconnectSpy).toHaveBeenCalledTimes(disconnectsAtUnmount + 1);
+  });
+
+  it("surfaces a re-init failure without replacing an earlier error", async () => {
+    const { result } = await renderApp({ initDevicesOnMount: true });
+    await waitFor(() => expect(initDevicesSpy).toHaveBeenCalledTimes(1));
+    initDevicesSpy.mockRejectedValueOnce(new Error("microphone access denied"));
+    await act(async () => {
+      result.current.client!.emit(RTVIEvent.Disconnected);
+    });
+    expect(result.current.error).toBe("microphone access denied");
+
+    initDevicesSpy.mockRejectedValueOnce(new Error("camera access denied"));
+    await act(async () => {
+      result.current.client!.emit(RTVIEvent.Disconnected);
+    });
+    expect(result.current.error).toBe("microphone access denied");
   });
 
   it("rebuilds only when transportType changes", async () => {
