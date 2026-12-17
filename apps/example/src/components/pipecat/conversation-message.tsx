@@ -66,6 +66,8 @@ export function Thinking({
 
 export interface MessageRoleProps {
   role: ConversationMessage["role"];
+  /** The speaker's name, shown in place of the role's label. */
+  speaker?: string;
   assistantLabel?: string;
   clientLabel?: string;
   systemLabel?: string;
@@ -76,6 +78,7 @@ export interface MessageRoleProps {
 /** Role label for a conversation message, colored by participant. */
 export function MessageRole({
   role,
+  speaker,
   assistantLabel = "assistant",
   clientLabel = "user",
   systemLabel = "system",
@@ -103,7 +106,7 @@ export function MessageRole({
         className,
       )}
     >
-      {labels[role] || role}
+      {speaker || labels[role] || role}
     </div>
   );
 }
@@ -424,9 +427,17 @@ export function ConversationMessageItem({
   }
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div
+      data-backchannel={message.backchannel || undefined}
+      className={cn(
+        "flex flex-col gap-2",
+        message.backchannel && "gap-0 text-sm italic opacity-70",
+        className,
+      )}
+    >
       <MessageRole
         role={message.role}
+        speaker={message.speaker?.label}
         assistantLabel={assistantLabel}
         clientLabel={clientLabel}
         systemLabel={systemLabel}
