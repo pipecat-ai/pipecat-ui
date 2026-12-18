@@ -42,6 +42,9 @@
   --color-agent-foreground: var(--agent-foreground);
   --color-client: var(--client-background);
   --color-client-foreground: var(--client-foreground);
+  --color-speaker-2-foreground: var(--speaker-2-foreground);
+  --color-speaker-3-foreground: var(--speaker-3-foreground);
+  --color-speaker-4-foreground: var(--speaker-4-foreground);
   --color-tool: var(--tool);
   --animate-ptt-pulse: ptt-pulse 1.5s ease-in-out infinite;
   /* Hard on/off, no fade: a terminal caret, not a UI caret. */
@@ -106,6 +109,15 @@
   --agent-foreground: #bb9af7;
   --client-background: #1f2739;
   --client-foreground: #7aa2f7;
+  --speaker-2-foreground: oklch(
+    from var(--agent-foreground) max(l, 0.7) min(c, 0.25) calc(h + 90)
+  );
+  --speaker-3-foreground: oklch(
+    from var(--agent-foreground) max(l, 0.7) min(c, 0.25) calc(h + 180)
+  );
+  --speaker-4-foreground: oklch(
+    from var(--agent-foreground) max(l, 0.7) min(c, 0.25) calc(h + 270)
+  );
   --tool: #e0af68;
 }
 

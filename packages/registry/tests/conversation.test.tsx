@@ -77,6 +77,55 @@ describe("ConversationView", () => {
     expect(screen.getByText("Hi from the bot.")).toBeInTheDocument();
   });
 
+  it("labels a row with its speaker, colored by speaker after the first", () => {
+    const voice = (label: string, number: number, text: string) => ({
+      ...botMessage(text),
+      speaker: { label, number },
+    });
+    render(
+      <ConversationView
+        messages={[
+          voice("Nolan", 1, "First voice."),
+          voice("Ada", 2, "Second voice."),
+          voice("Sam", 3, "Third voice."),
+          voice("Kit", 5, "Fifth voice."),
+        ]}
+      />,
+    );
+    const label = (name: string) => screen.getByText(name);
+    expect(label("Nolan")).toHaveClass("text-agent-foreground");
+    expect(label("Ada")).toHaveClass("text-speaker-2-foreground");
+    expect(label("Ada")).not.toHaveClass("text-agent-foreground");
+    expect(label("Sam")).toHaveClass("text-speaker-3-foreground");
+    // The palette cycles: the fifth speaker takes the second's color.
+    expect(label("Kit")).toHaveClass("text-speaker-2-foreground");
+  });
+
+  it("mutes a backchannel's words but not its label", () => {
+    render(
+      <ConversationView
+        messages={[
+          message({
+            role: "assistant",
+            backchannel: true,
+            speaker: { label: "Ada", number: 2 },
+            parts: [
+              {
+                text: "Oh no.",
+                final: true,
+                createdAt: new Date().toISOString(),
+              },
+            ],
+          }),
+        ]}
+      />,
+    );
+    expect(screen.getByText("Ada")).toHaveClass("text-speaker-2-foreground");
+    expect(
+      screen.getByText("Oh no.").closest('[data-slot="message-content"]'),
+    ).toHaveClass("text-muted-foreground", "italic");
+  });
+
   it("respects scrolling away after the first messages arrive", () => {
     const { container, rerender } = render(<ConversationView />);
     const first = message();
@@ -348,6 +397,16 @@ describe("Conversation", () => {
     render(<Conversation textRenderMode="karaoke" />);
     expect(hooks.usePipecatConversation).toHaveBeenLastCalledWith(
       expect.objectContaining({ botOutputFilter: undefined }),
+    );
+  });
+
+  it("passes splitBySpeaker and includeBackchannel to the conversation", () => {
+    render(<Conversation splitBySpeaker includeBackchannel />);
+    expect(hooks.usePipecatConversation).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        splitBySpeaker: true,
+        includeBackchannel: true,
+      }),
     );
   });
 });

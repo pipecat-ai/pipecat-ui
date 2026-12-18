@@ -68,6 +68,11 @@ export interface MessageRoleProps {
   role: ConversationMessage["role"];
   /** The speaker's name, shown in place of the role's label. */
   speaker?: string;
+  /**
+   * The speaker's number, from 1. The first speaker keeps the role's color;
+   * later ones take the `speaker-2` to `speaker-4` colors in turn.
+   */
+  speakerNumber?: number;
   assistantLabel?: string;
   clientLabel?: string;
   systemLabel?: string;
@@ -75,10 +80,27 @@ export interface MessageRoleProps {
   className?: string;
 }
 
-/** Role label for a conversation message, colored by participant. */
+// Literal class names, so Tailwind generates them.
+const SPEAKER_COLORS = [
+  "text-speaker-2-foreground",
+  "text-speaker-3-foreground",
+  "text-speaker-4-foreground",
+];
+
+/** The color of a speaker after the first, cycling through the palette. */
+function speakerColor(speakerNumber?: number): string | undefined {
+  if (!speakerNumber || speakerNumber < 2) return undefined;
+  return SPEAKER_COLORS[(speakerNumber - 2) % SPEAKER_COLORS.length];
+}
+
+/**
+ * Role label for a conversation message, colored by participant, and by
+ * speaker when a role has several.
+ */
 export function MessageRole({
   role,
   speaker,
+  speakerNumber,
   assistantLabel = "assistant",
   clientLabel = "user",
   systemLabel = "system",
@@ -91,13 +113,14 @@ export function MessageRole({
     system: systemLabel,
     function_call: functionCallLabel,
   };
+  const speakerClass = speakerColor(speakerNumber);
 
   return (
     <div
       data-slot="message-role"
       className={cn(
         "w-max font-mono text-xs leading-6 font-semibold",
-        {
+        speakerClass ?? {
           "text-client-foreground": role === "user",
           "text-agent-foreground": role === "assistant",
           "text-muted-foreground":
@@ -438,6 +461,7 @@ export function ConversationMessageItem({
       <MessageRole
         role={message.role}
         speaker={message.speaker?.label}
+        speakerNumber={message.speaker?.number}
         assistantLabel={assistantLabel}
         clientLabel={clientLabel}
         systemLabel={systemLabel}
