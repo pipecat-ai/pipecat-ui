@@ -378,7 +378,7 @@ export function MessageContent({
         ),
       )}
       {isMessageEmpty(message) ? <Thinking /> : null}
-      <div className="text-muted-foreground mb-1 self-end text-xs">
+      <div className="text-muted-foreground mb-1 self-end text-xs not-italic">
         {timeFormatter.format(new Date(message.createdAt))}
       </div>
     </div>
@@ -431,7 +431,7 @@ export function ConversationMessageItem({
       data-backchannel={message.backchannel || undefined}
       className={cn(
         "flex flex-col gap-2",
-        message.backchannel && "gap-0 text-sm italic opacity-70",
+        message.backchannel && "gap-0",
         className,
       )}
     >
@@ -448,6 +448,11 @@ export function ConversationMessageItem({
         botOutputRenderers={botOutputRenderers}
         aggregationMetadata={aggregationMetadata}
         textRenderMode={textRenderMode}
+        // A backchannel's words read as a quiet aside; its label and
+        // timestamp keep their own colors.
+        className={cn(
+          message.backchannel && "text-muted-foreground text-sm italic",
+        )}
       />
     </div>
   );
