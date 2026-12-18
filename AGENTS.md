@@ -15,11 +15,16 @@ per-component releases, generated source stamps, or a separate registry deploy.
   separate Vercel app proxied by docs at `/storybook/`. Link component docs to
   their stories. `apps/example` is a
   client-only reference app; never add a backend or production deployment to it.
-- Merges to `main` are the deployment loop. Change the repository version locally
-  in root `package.json` when releasing; CI must not bump it or open version PRs.
-  The Vercel GitHub integration deploys docs and Storybook; do not add CLI
-  deployments. A successful docs deployment plus passing CI creates a release
-  only for a new version.
+- Merges to `main` are the deployment loop. The Vercel GitHub integration
+  deploys docs and Storybook; do not add CLI deployments. The registry serves
+  `main` as soon as docs deploy.
+- Releases are Git tags that record what shipped; there is no version in
+  `package.json`. After a successful docs deployment and passing CI,
+  `.github/scripts/release.sh` tags the deployed commit with the next version
+  from PR titles merged since the last tag: `type!:` or a `BREAKING CHANGE`
+  footer is major, `feat` minor, `fix`/`perf` patch, others release nothing.
+  Choose the title type for that effect. A breaking PR's `## Migration notes`
+  section opens the release notes. CI never commits or opens version PRs.
 - Keep Turbo tasks in `turbo.json`. Declare workspace dependencies for shared
   code; include cross-package inputs where aliases bypass that graph. Cache
   deterministic build outputs only; development servers are persistent/uncached.
@@ -93,7 +98,7 @@ Check exported props and co-located stories before using an API; see
   Keep hooks short and local. Full builds and tests belong in CI. Do not bypass
   hooks or weaken rules to make a change pass.
 - Use conventional commit messages and PR titles (`fix:`, `feat:`, `docs:`, etc.).
-  CI checks titles because squash merges use them.
+  CI checks titles because releases and their notes are derived from them.
 - Run `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test`, and
   `pnpm build` for broad changes. Use Turbo filters for focused iteration.
 - For registry manifest/dependency changes, run `pnpm registry:check` and a real
