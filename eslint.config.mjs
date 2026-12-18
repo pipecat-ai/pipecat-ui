@@ -12,7 +12,6 @@ export default tseslint.config(
       "**/public/r/**",
       "**/.turbo/**",
       "**/.next/**",
-      "**/.source/**",
       "**/next-env.d.ts",
     ],
   },

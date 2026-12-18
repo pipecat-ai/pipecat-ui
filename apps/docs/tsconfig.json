@@ -33,8 +33,7 @@
       "@/hooks/use-pipecat-event-stream": [
         "../../packages/registry/src/hooks/use-pipecat-event-stream.ts"
       ],
-      "@/*": ["./*"],
-      "collections/*": ["./.source/*"]
+      "@/*": ["./*"]
     },
     "plugins": [
       {

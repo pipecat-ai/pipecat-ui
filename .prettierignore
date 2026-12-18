@@ -5,8 +5,7 @@ storybook-static/
 pnpm-lock.yaml
 .turbo/
 
-# generated Next.js and Fumadocs files
+# generated Next.js files
 **/.next/
-**/.source/
 **/next-env.d.ts
 .pnpm-store/
