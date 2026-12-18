@@ -94,11 +94,28 @@ describe("ConversationView", () => {
     );
     const label = (name: string) => screen.getByText(name);
     expect(label("Nolan")).toHaveClass("text-agent-foreground");
-    expect(label("Ada")).toHaveClass("text-speaker-2-foreground");
+    expect(label("Ada")).toHaveClass(
+      "text-[color:var(--speaker-2-foreground,var(--agent-foreground))]",
+    );
     expect(label("Ada")).not.toHaveClass("text-agent-foreground");
-    expect(label("Sam")).toHaveClass("text-speaker-3-foreground");
+    expect(label("Sam")).toHaveClass(
+      "text-[color:var(--speaker-3-foreground,var(--agent-foreground))]",
+    );
     // The palette cycles: the fifth speaker takes the second's color.
-    expect(label("Kit")).toHaveClass("text-speaker-2-foreground");
+    expect(label("Kit")).toHaveClass(
+      "text-[color:var(--speaker-2-foreground,var(--agent-foreground))]",
+    );
+  });
+
+  it("colors a user's later speakers from the user's palette", () => {
+    render(
+      <ConversationView
+        messages={[message({ speaker: { label: "B", number: 2 } })]}
+      />,
+    );
+    expect(screen.getByText("B")).toHaveClass(
+      "text-[color:var(--speaker-2-foreground,var(--client-foreground))]",
+    );
   });
 
   it("mutes a backchannel's words but not its label", () => {
@@ -120,7 +137,9 @@ describe("ConversationView", () => {
         ]}
       />,
     );
-    expect(screen.getByText("Ada")).toHaveClass("text-speaker-2-foreground");
+    expect(screen.getByText("Ada")).toHaveClass(
+      "text-[color:var(--speaker-2-foreground,var(--agent-foreground))]",
+    );
     expect(
       screen.getByText("Oh no.").closest('[data-slot="message-content"]'),
     ).toHaveClass("text-muted-foreground", "italic");

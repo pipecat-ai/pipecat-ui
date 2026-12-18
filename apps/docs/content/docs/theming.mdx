@@ -69,6 +69,8 @@ By default they follow your theme: each is `--agent-foreground` with its hue tur
 further quarter of the way around, its lightness capped so the label stays readable (at
 most 0.48 in light mode, at least 0.7 in dark), and its chroma at most 0.25. Set them to
 pick exact colors, or to `var(--agent-foreground)` to keep every voice in the agent's
-color.
+color. The derived colors are saturated and can fall outside sRGB, where displays clip
+them; for brand work, set exact colors. Without the variables, a speaker's label keeps
+its role's color.
 Their tinted backgrounds are available for custom surfaces: use
 `bg-agent text-agent-foreground` or `bg-client text-client-foreground`.

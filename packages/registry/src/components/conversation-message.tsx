@@ -80,17 +80,32 @@ export interface MessageRoleProps {
   className?: string;
 }
 
-// Literal class names, so Tailwind generates them.
-const SPEAKER_COLORS = [
-  "text-speaker-2-foreground",
-  "text-speaker-3-foreground",
-  "text-speaker-4-foreground",
-];
+// Literal class names, so Tailwind generates them. Each falls back to its
+// role's color when an app's CSS doesn't define the speaker variables.
+const SPEAKER_COLORS: Partial<Record<ConversationMessage["role"], string[]>> = {
+  assistant: [
+    "text-[color:var(--speaker-2-foreground,var(--agent-foreground))]",
+    "text-[color:var(--speaker-3-foreground,var(--agent-foreground))]",
+    "text-[color:var(--speaker-4-foreground,var(--agent-foreground))]",
+  ],
+  user: [
+    "text-[color:var(--speaker-2-foreground,var(--client-foreground))]",
+    "text-[color:var(--speaker-3-foreground,var(--client-foreground))]",
+    "text-[color:var(--speaker-4-foreground,var(--client-foreground))]",
+  ],
+};
 
-/** The color of a speaker after the first, cycling through the palette. */
-function speakerColor(speakerNumber?: number): string | undefined {
-  if (!speakerNumber || speakerNumber < 2) return undefined;
-  return SPEAKER_COLORS[(speakerNumber - 2) % SPEAKER_COLORS.length];
+/**
+ * The color of a role's speaker after the first, cycling through the
+ * palette.
+ */
+function speakerColor(
+  role: ConversationMessage["role"],
+  speakerNumber?: number,
+): string | undefined {
+  const colors = SPEAKER_COLORS[role];
+  if (!colors || !speakerNumber || speakerNumber < 2) return undefined;
+  return colors[(speakerNumber - 2) % colors.length];
 }
 
 /**
@@ -113,7 +128,7 @@ export function MessageRole({
     system: systemLabel,
     function_call: functionCallLabel,
   };
-  const speakerClass = speakerColor(speakerNumber);
+  const speakerClass = speakerColor(role, speakerNumber);
 
   return (
     <div
