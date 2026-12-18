@@ -18,3 +18,7 @@ minimumReleaseAgeExclude:
   - "@pipecat-ai/daily-transport@1.7.0 || 1.8.0 || 1.9.0"
   - "@pipecat-ai/moq-transport@0.3.0 || 0.4.0 || 0.4.1"
   - "@pipecat-ai/websocket-transport@1.8.0 || 1.9.0 || 1.9.1"
+# Storybook 10 pins the docgen plugin to 0.7, which needs glob 13 (GHSA alerts
+# fixed in glob 14). Drop this once Storybook depends on a plugin without glob.
+overrides:
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ^14.0.9
