@@ -46,6 +46,7 @@ const MESSAGES: ConversationMessage[] = [
 
 const NOLAN = { label: "Nolan", number: 1 };
 const ADA = { label: "Ada", number: 2 };
+const SAM = { label: "Sam", number: 3 };
 
 const VOICES: ConversationMessage[] = [
   msg({
@@ -88,6 +89,17 @@ const VOICES: ConversationMessage[] = [
       },
     ],
   }),
+  msg({
+    role: "assistant",
+    speaker: SAM,
+    createdAt: new Date(now - 45_000).toISOString(),
+    parts: [
+      {
+        text: { spoken: "I was the one who had to swim.", unspoken: "" },
+        speaker: SAM,
+      },
+    ],
+  }),
 ];
 
 const meta = {
@@ -126,7 +138,10 @@ export const Empty: Story = {
   ),
 };
 
-/** A bot that speaks with several voices, each run labelled with its name. */
+/**
+ * A bot that speaks with several voices, each run labelled with its name and
+ * colored by voice after the first.
+ */
 export const SeveralVoices: Story = {
   render: () => (
     <div className="h-96 w-120 rounded-xl border">

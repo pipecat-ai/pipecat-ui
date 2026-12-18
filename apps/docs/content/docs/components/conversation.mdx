@@ -56,4 +56,6 @@ in its empty state when unsupported.
 `splitBySpeaker` labels each row with the speaker's name: a user told apart by the bot's
 STT diarization, or one of the voices of a bot that speaks with several (RTVI 2.5.0+, such
 as Gradium's multi-speaker TTS). With `includeBackchannel`, a reaction said while someone
-else talks, like one voice's "oh no" while another speaks, shows as a muted row.
+else talks, like one voice's "oh no" while another speaks, shows as a muted row. A role's
+first speaker keeps the role's color and later ones take the `--speaker-2-foreground` to
+`--speaker-4-foreground` [theme tokens](/docs/theming).

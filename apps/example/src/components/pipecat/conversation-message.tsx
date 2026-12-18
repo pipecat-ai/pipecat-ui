@@ -68,6 +68,11 @@ export interface MessageRoleProps {
   role: ConversationMessage["role"];
   /** The speaker's name, shown in place of the role's label. */
   speaker?: string;
+  /**
+   * The speaker's number, from 1. The first speaker keeps the role's color;
+   * later ones take the `speaker-2` to `speaker-4` colors in turn.
+   */
+  speakerNumber?: number;
   assistantLabel?: string;
   clientLabel?: string;
   systemLabel?: string;
@@ -75,10 +80,42 @@ export interface MessageRoleProps {
   className?: string;
 }
 
-/** Role label for a conversation message, colored by participant. */
+// Literal class names, so Tailwind generates them. Each falls back to its
+// role's color when an app's CSS doesn't define the speaker variables.
+const SPEAKER_COLORS: Partial<Record<ConversationMessage["role"], string[]>> = {
+  assistant: [
+    "text-[color:var(--speaker-2-foreground,var(--agent-foreground))]",
+    "text-[color:var(--speaker-3-foreground,var(--agent-foreground))]",
+    "text-[color:var(--speaker-4-foreground,var(--agent-foreground))]",
+  ],
+  user: [
+    "text-[color:var(--speaker-2-foreground,var(--client-foreground))]",
+    "text-[color:var(--speaker-3-foreground,var(--client-foreground))]",
+    "text-[color:var(--speaker-4-foreground,var(--client-foreground))]",
+  ],
+};
+
+/**
+ * The color of a role's speaker after the first, cycling through the
+ * palette.
+ */
+function speakerColor(
+  role: ConversationMessage["role"],
+  speakerNumber?: number,
+): string | undefined {
+  const colors = SPEAKER_COLORS[role];
+  if (!colors || !speakerNumber || speakerNumber < 2) return undefined;
+  return colors[(speakerNumber - 2) % colors.length];
+}
+
+/**
+ * Role label for a conversation message, colored by participant, and by
+ * speaker when a role has several.
+ */
 export function MessageRole({
   role,
   speaker,
+  speakerNumber,
   assistantLabel = "assistant",
   clientLabel = "user",
   systemLabel = "system",
@@ -91,13 +128,14 @@ export function MessageRole({
     system: systemLabel,
     function_call: functionCallLabel,
   };
+  const speakerClass = speakerColor(role, speakerNumber);
 
   return (
     <div
       data-slot="message-role"
       className={cn(
         "w-max font-mono text-xs leading-6 font-semibold",
-        {
+        speakerClass ?? {
           "text-client-foreground": role === "user",
           "text-agent-foreground": role === "assistant",
           "text-muted-foreground":
@@ -438,6 +476,7 @@ export function ConversationMessageItem({
       <MessageRole
         role={message.role}
         speaker={message.speaker?.label}
+        speakerNumber={message.speaker?.number}
         assistantLabel={assistantLabel}
         clientLabel={clientLabel}
         systemLabel={systemLabel}
