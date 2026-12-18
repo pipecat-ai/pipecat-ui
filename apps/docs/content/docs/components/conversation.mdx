@@ -43,6 +43,8 @@ pair `bg-agent text-agent-foreground` or `bg-client text-client-foreground`; see
 | `textRenderMode`                                 | `"karaoke" \| "captions" \| "instant"` | How bot speech text renders               |
 | `assistantLabel` / `clientLabel` / `systemLabel` | `string`                               | Role labels                               |
 | `noFunctionCalls`                                | `boolean`                              | Hide function-call rows                   |
+| `splitBySpeaker`                                 | `boolean`                              | A row per speaker, labelled with the name |
+| `includeBackchannel`                             | `boolean`                              | Show short reactions such as "mhm"        |
 | `functionCallRenderer`                           | `FunctionCallRenderer`                 | Replace function-call rendering per call  |
 | `botOutputRenderers`                             | `Record<string, BotOutputRenderer>`    | Custom renderers by aggregation type      |
 | `reverseOrder`                                   | `boolean`                              | Newest first; auto-scroll targets the top |
@@ -50,3 +52,10 @@ pair `bg-agent text-agent-foreground` or `bg-client text-client-foreground`; see
 
 Requires a bot with RTVI 1.1.0+ (BotOutput events); the connected component explains this
 in its empty state when unsupported.
+
+`splitBySpeaker` labels each row with the speaker's name: a user told apart by the bot's
+STT diarization, or one of the voices of a bot that speaks with several (RTVI 2.5.0+, such
+as Gradium's multi-speaker TTS). With `includeBackchannel`, a reaction said while someone
+else talks, like one voice's "oh no" while another speaks, shows as a muted row. A role's
+first speaker keeps the role's color and later ones take the `--speaker-2-foreground` to
+`--speaker-4-foreground` [theme tokens](/docs/theming).

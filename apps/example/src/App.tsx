@@ -162,7 +162,7 @@ function Session({
           <div className="flex min-h-0 flex-col gap-5">
             <Panel title="transcript" className="flex min-h-0 flex-1 flex-col">
               <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pt-5 pb-4">
-                <Conversation />
+                <Conversation splitBySpeaker includeBackchannel />
                 <Composer />
               </div>
             </Panel>
@@ -186,7 +186,7 @@ function Session({
         <div className="flex flex-wrap gap-2">
           {!desktop && (
             <Tray label="transcript" description="Conversation with your agent">
-              <Conversation />
+              <Conversation splitBySpeaker includeBackchannel />
             </Tray>
           )}
           {!desktop && (

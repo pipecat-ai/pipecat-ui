@@ -44,6 +44,64 @@ const MESSAGES: ConversationMessage[] = [
   }),
 ];
 
+const NOLAN = { label: "Nolan", number: 1 };
+const ADA = { label: "Ada", number: 2 };
+const SAM = { label: "Sam", number: 3 };
+
+const VOICES: ConversationMessage[] = [
+  msg({
+    role: "user",
+    createdAt: new Date(now - 60_000).toISOString(),
+    parts: [{ text: "Tell me about the worst trip you two ever took." }],
+  }),
+  msg({
+    role: "assistant",
+    speaker: NOLAN,
+    createdAt: new Date(now - 55_000).toISOString(),
+    parts: [
+      {
+        text: {
+          spoken: "We missed the last ferry off the island.",
+          unspoken: "",
+        },
+        speaker: NOLAN,
+      },
+    ],
+  }),
+  msg({
+    role: "assistant",
+    backchannel: true,
+    speaker: ADA,
+    createdAt: new Date(now - 54_000).toISOString(),
+    parts: [{ text: "Oh no.", speaker: ADA }],
+  }),
+  msg({
+    role: "assistant",
+    speaker: ADA,
+    createdAt: new Date(now - 50_000).toISOString(),
+    parts: [
+      {
+        text: {
+          spoken: "And it was my fault. ",
+          unspoken: "I read the timetable upside down.",
+        },
+        speaker: ADA,
+      },
+    ],
+  }),
+  msg({
+    role: "assistant",
+    speaker: SAM,
+    createdAt: new Date(now - 45_000).toISOString(),
+    parts: [
+      {
+        text: { spoken: "I was the one who had to swim.", unspoken: "" },
+        speaker: SAM,
+      },
+    ],
+  }),
+];
+
 const meta = {
   title: "Components/Conversation",
   component: ConversationView,
@@ -76,6 +134,18 @@ export const Empty: Story = {
   render: () => (
     <div className="h-64 w-120 rounded-xl border">
       <ConversationView messages={[]} />
+    </div>
+  ),
+};
+
+/**
+ * A bot that speaks with several voices, each run labelled with its name and
+ * colored by voice after the first.
+ */
+export const SeveralVoices: Story = {
+  render: () => (
+    <div className="h-96 w-120 rounded-xl border">
+      <ConversationView messages={VOICES} clientLabel="You" />
     </div>
   ),
 };
