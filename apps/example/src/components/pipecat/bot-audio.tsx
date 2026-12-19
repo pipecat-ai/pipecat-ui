@@ -1,6 +1,6 @@
 "use client";
 
-import { RTVIEvent } from "@pipecat-ai/client-js";
+import { RTVIEvent, type Participant } from "@pipecat-ai/client-js";
 import {
   usePipecatClientMediaTrack,
   usePipecatClientTransportState,
@@ -12,7 +12,7 @@ import {
   VolumeIcon,
   VolumeXIcon,
 } from "lucide-react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 
 import { Button } from "@/components/ui/button";
@@ -79,27 +79,34 @@ export function unlockBotAudio(): void {
   void outputElement?.play().catch(() => undefined);
 }
 
-/** Mount once inside PipecatClientProvider, in place of PipecatClientAudio, to use shared volume controls. */
-export function BotAudioOutput() {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const botAudioTrack = usePipecatClientMediaTrack("audio", "bot");
-  const volume = useBotAudio((s) => s.volume);
+interface TrackAudioProps {
+  track: MediaStreamTrack | null;
+  volume: number;
+  /** Speaker to play through. The browser default when unset. */
+  sinkId?: string;
+  /** Gets the <audio> element on mount and null on unmount. */
+  onElement?: (el: HTMLAudioElement | null) => void;
+}
 
-  // Attach the bot's audio track, de-duping on track id so we don't tear
-  // down an already-playing stream.
+/** One <audio> element that plays one track. */
+function TrackAudio({ track, volume, sinkId, onElement }: TrackAudioProps) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  // Attach the track, de-duping on track id so we don't tear down an
+  // already-playing stream.
   useEffect(() => {
     const el = audioRef.current;
     if (!el) return;
-    if (!botAudioTrack) {
+    if (!track) {
       el.srcObject = null;
       return;
     }
     const existing = el.srcObject as MediaStream | null;
     if (existing) {
       const oldTrack = existing.getAudioTracks()[0];
-      if (oldTrack && oldTrack.id === botAudioTrack.id) return;
+      if (oldTrack && oldTrack.id === track.id) return;
     }
-    el.srcObject = new MediaStream([botAudioTrack]);
+    el.srcObject = new MediaStream([track]);
     // autoPlay is enough once unlockBotAudio() ran inside the user's tap.
     // This play() is a diagnostic: without the unlock, iOS Safari refuses
     // autoPlay silently, and the logged rejection makes that visible.
@@ -109,16 +116,16 @@ export function BotAudioOutput() {
       if (isAbortError(err)) return;
       console.warn("BotAudioOutput: play() rejected", err);
     });
-  }, [botAudioTrack]);
+  }, [track]);
 
   useEffect(() => {
     const el = audioRef.current;
-    outputElement = el;
+    onElement?.(el);
     return () => {
-      if (outputElement === el) outputElement = null;
+      onElement?.(null);
       if (el) el.srcObject = null;
     };
-  }, []);
+  }, [onElement]);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -126,20 +133,106 @@ export function BotAudioOutput() {
     el.volume = volume;
   }, [volume]);
 
-  // setSinkId can reject (unsupported deviceId, permission denied) —
-  // swallow and log so speaker-routing failures stay non-fatal.
+  // setSinkId can reject (unsupported deviceId, permission denied).
+  // Swallow and log so speaker-routing failures stay non-fatal.
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el || !sinkId || typeof el.setSinkId !== "function") return;
+    el.setSinkId(sinkId).catch((err: unknown) => {
+      console.warn("BotAudioOutput: setSinkId failed", err);
+    });
+  }, [sinkId]);
+
+  return <audio ref={audioRef} autoPlay />;
+}
+
+function setOutputElement(el: HTMLAudioElement | null) {
+  outputElement = el;
+}
+
+/**
+ * Mount once inside PipecatClientProvider, in place of PipecatClientAudio, to
+ * use shared volume controls. Plays every remote participant's audio, so a
+ * session with more than one bot is heard in full.
+ */
+export function BotAudioOutput() {
+  const botAudioTrack = usePipecatClientMediaTrack("audio", "bot");
+  const volume = useBotAudio((s) => s.volume);
+  // Kept in state so elements that mount later get the chosen speaker too.
+  const [sinkId, setSinkId] = useState<string>();
+  // Audio track of each remote participant, by participant id. With several
+  // bots in the session, the "bot" track above is only one of them.
+  const [remoteTracks, setRemoteTracks] = useState<
+    ReadonlyMap<string, MediaStreamTrack>
+  >(new Map());
+
   useRTVIClientEvent(
-    RTVIEvent.SpeakerUpdated,
-    useCallback((speaker: MediaDeviceInfo) => {
-      const el = audioRef.current;
-      if (!el || typeof el.setSinkId !== "function") return;
-      el.setSinkId(speaker.deviceId).catch((err: unknown) => {
-        console.warn("BotAudioOutput: setSinkId failed", err);
-      });
+    RTVIEvent.TrackStarted,
+    useCallback((track: MediaStreamTrack, participant?: Participant) => {
+      if (track.kind !== "audio" || !participant || participant.local) return;
+      setRemoteTracks((prev) => new Map(prev).set(participant.id, track));
     }, []),
   );
 
-  return <audio ref={audioRef} autoPlay />;
+  const removeParticipant = useCallback(
+    (id: string, track?: MediaStreamTrack) =>
+      setRemoteTracks((prev) => {
+        // A track swap is Stopped(old) + Started(new) in either order.
+        // Only drop the entry if it still holds the track that stopped.
+        if (!prev.has(id) || (track && prev.get(id) !== track)) return prev;
+        const next = new Map(prev);
+        next.delete(id);
+        return next;
+      }),
+    [],
+  );
+
+  useRTVIClientEvent(
+    RTVIEvent.TrackStopped,
+    useCallback(
+      (track: MediaStreamTrack, participant?: Participant) => {
+        if (track.kind !== "audio" || !participant || participant.local) return;
+        removeParticipant(participant.id, track);
+      },
+      [removeParticipant],
+    ),
+  );
+
+  useRTVIClientEvent(
+    RTVIEvent.ParticipantLeft,
+    useCallback(
+      (participant: Participant) => removeParticipant(participant.id),
+      [removeParticipant],
+    ),
+  );
+
+  useRTVIClientEvent(
+    RTVIEvent.Disconnected,
+    useCallback(() => setRemoteTracks(new Map()), []),
+  );
+
+  useRTVIClientEvent(
+    RTVIEvent.SpeakerUpdated,
+    useCallback((speaker: MediaDeviceInfo) => setSinkId(speaker.deviceId), []),
+  );
+
+  // The first element is always mounted, so unlockBotAudio() has something
+  // to play inside the Connect tap. The others come and go with their tracks.
+  return (
+    <>
+      <TrackAudio
+        track={botAudioTrack}
+        volume={volume}
+        sinkId={sinkId}
+        onElement={setOutputElement}
+      />
+      {[...remoteTracks]
+        .filter(([, track]) => track.id !== botAudioTrack?.id)
+        .map(([id, track]) => (
+          <TrackAudio key={id} track={track} volume={volume} sinkId={sinkId} />
+        ))}
+    </>
+  );
 }
 
 type SliderProps = React.ComponentProps<typeof Slider>;

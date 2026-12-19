@@ -25,7 +25,19 @@ vi.mock("@pipecat-ai/client-react", () => ({
   useRTVIClientEvent: hooks.useRTVIClientEvent,
 }));
 
-const eventHandlers = new Map<string, (payload?: unknown) => void>();
+const eventHandlers = new Map<string, (...args: unknown[]) => void>();
+
+function emit(event: RTVIEvent, ...args: unknown[]) {
+  act(() => eventHandlers.get(String(event))?.(...args));
+}
+
+function playedTrackIds(container: HTMLElement): string[] {
+  return [...container.querySelectorAll("audio")].flatMap((audio) =>
+    ((audio.srcObject as MediaStream | null)?.getAudioTracks() ?? []).map(
+      (track) => track.id,
+    ),
+  );
+}
 
 function fakeTrack(id: string): MediaStreamTrack {
   return { kind: "audio", id } as unknown as MediaStreamTrack;
@@ -39,7 +51,7 @@ beforeEach(() => {
   hooks.usePipecatClientMediaTrack.mockReturnValue(null);
   hooks.usePipecatClientTransportState.mockReturnValue("ready");
   hooks.useRTVIClientEvent.mockImplementation(
-    (event: RTVIEvent, handler: (payload?: unknown) => void) => {
+    (event: RTVIEvent, handler: (...args: unknown[]) => void) => {
       eventHandlers.set(String(event), handler);
     },
   );
@@ -187,6 +199,55 @@ describe("BotAudioOutput", () => {
     });
     await waitFor(() => expect(consoleWarn).toHaveBeenCalled());
     consoleWarn.mockRestore();
+  });
+
+  it("plays every remote participant's audio when two bots are in the session", () => {
+    const botA = fakeTrack("a1");
+    const botB = fakeTrack("b1");
+    const { container, rerender } = render(<BotAudioOutput />);
+    const primary = container.querySelector("audio")!;
+
+    // The "bot" track follows the last remote track, here bot B's.
+    emit(RTVIEvent.TrackStarted, botA, { id: "bot-a", local: false });
+    emit(RTVIEvent.TrackStarted, botB, { id: "bot-b", local: false });
+    emit(RTVIEvent.TrackStarted, fakeTrack("mic"), { id: "me", local: true });
+    hooks.usePipecatClientMediaTrack.mockReturnValue(botB);
+    rerender(<BotAudioOutput />);
+
+    expect(container.querySelector("audio")).toBe(primary);
+    expect(playedTrackIds(container).sort()).toEqual(["a1", "b1"]);
+
+    act(() => useBotAudio.getState().setVolume(0.5));
+    container
+      .querySelectorAll("audio")
+      .forEach((audio) => expect(audio.volume).toBe(0.5));
+
+    // A stale stop for a replaced track must not drop the new one.
+    const botA2 = fakeTrack("a2");
+    emit(RTVIEvent.TrackStarted, botA2, { id: "bot-a", local: false });
+    emit(RTVIEvent.TrackStopped, botA, { id: "bot-a", local: false });
+    expect(playedTrackIds(container).sort()).toEqual(["a2", "b1"]);
+
+    emit(RTVIEvent.ParticipantLeft, { id: "bot-a", local: false });
+    expect(playedTrackIds(container)).toEqual(["b1"]);
+    expect(container.querySelectorAll("audio")).toHaveLength(1);
+  });
+
+  it("drops the extra elements on disconnect and keeps the first one", () => {
+    const { container } = render(<BotAudioOutput />);
+    const primary = container.querySelector("audio")!;
+    emit(RTVIEvent.TrackStarted, fakeTrack("a1"), {
+      id: "bot-a",
+      local: false,
+    });
+    emit(RTVIEvent.TrackStarted, fakeTrack("b1"), {
+      id: "bot-b",
+      local: false,
+    });
+    expect(container.querySelectorAll("audio")).toHaveLength(3);
+
+    emit(RTVIEvent.Disconnected);
+    expect([...container.querySelectorAll("audio")]).toEqual([primary]);
   });
 });
 

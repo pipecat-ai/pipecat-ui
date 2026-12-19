@@ -12,8 +12,9 @@ storybook: "/storybook/?path=/story/components-botaudio--control"
 
 ## Usage
 
-Mount `BotAudioOutput` once in place of `PipecatClientAudio` — it plays the bot's audio
-track and binds its volume to a shared store. Then drop controls anywhere:
+Mount `BotAudioOutput` once in place of `PipecatClientAudio`. It plays the audio of every
+remote participant, so a session with more than one bot is heard in full, and binds the
+volume to a shared store. Then drop controls anywhere:
 
 ```tsx
 import {
