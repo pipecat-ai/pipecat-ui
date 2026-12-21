@@ -23,7 +23,8 @@ per-component releases, generated source stamps, or a separate registry deploy.
   `.github/scripts/release.sh` tags the deployed commit with the next version
   from PR titles merged since the last tag: `type!:` or a `BREAKING CHANGE`
   footer is major, `feat` minor, `fix`/`perf` patch, others release nothing.
-  Choose the title type for that effect. A breaking PR's `## Migration notes`
+  Choose the title type for that effect: use `docs:`, `chore:` or `ci:` when
+  nothing consumers install changes. A breaking PR's `## Migration notes`
   section opens the release notes. CI never commits or opens version PRs.
 - Keep Turbo tasks in `turbo.json`. Declare workspace dependencies for shared
   code; include cross-package inputs where aliases bypass that graph. Cache
