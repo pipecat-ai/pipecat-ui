@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@base-ui/react": "^1.8.0",
+    "@base-ui/react": "^1.9.0",
     "@pipecat-ai/client-js": "^1.20.0",
     "@pipecat-ai/client-react": "^1.13.0",
     "@pipecat-ai/small-webrtc-transport": "^1.12.1",
