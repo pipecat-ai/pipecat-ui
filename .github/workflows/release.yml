@@ -7,6 +7,7 @@ on:
 permissions:
   contents: write
   actions: read
+  pull-requests: read
 
 concurrency:
   group: repository-release
@@ -24,13 +25,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       DEPLOY_SHA: ${{ github.event.client_payload.git.sha }}
     steps:
+      # Run main's release script even when an older deployment is promoted.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.client_payload.git.sha }}
           fetch-depth: 0
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
       - name: Require passing CI for the deployed commit
         shell: bash
         run: |
@@ -40,16 +38,6 @@ jobs:
             exit 1
           fi
           gh run watch "$RUN_ID" --exit-status
-      - name: Release a new repository version
+      - name: Release the next version
         shell: bash
-        run: |
-          VERSION=$(node -p 'require("./package.json").version')
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Expected a stable semantic version in root package.json"
-            exit 1
-          fi
-          TAG="v$VERSION"
-          RELEASE=$(gh release list --limit 1000 --json tagName --jq ".[] | select(.tagName == \"$TAG\") | .tagName")
-          if [[ -z "$RELEASE" ]]; then
-            gh release create "$TAG" --target "$DEPLOY_SHA" --title "$TAG" --generate-notes
-          fi
+        run: .github/scripts/release.sh
